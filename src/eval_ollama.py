@@ -18,7 +18,7 @@ OPTIONS = {"temperature": 0, "num_predict": 120, "num_thread": 4}  # set num_thr
 
 
 def ask(text):
-    body = {"model": MODEL, "stream": False, "keep_alive": "30m", "options": OPTIONS,
+    body = {"model": MODEL, "stream": False, "think": False, "keep_alive": "30m", "options": OPTIONS,
             "messages": [{"role": "system", "content": SYSTEM},
                          {"role": "user", "content": mask_numbers(text)}]}
     return requests.post(URL, json=body, timeout=300).json()

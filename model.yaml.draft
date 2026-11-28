@@ -17,9 +17,9 @@ dataset:
 model_link: https://huggingface.co/<user>/scam-sms-detector-qwen3-0.6b-gguf
 quantization: Q4_K_M GGUF
 runtime: Ollama
-hardware_tested: Intel Core i5-<model> 8th gen, <RAM> GB RAM, CPU only, offline
+hardware_tested: Intel Core i5-1135G7 (11th gen), 16 GB RAM, CPU only, offline
 demo_video: https://www.linkedin.com/posts/<your-post>
-repo_link: https://github.com/<user>/scam-sms-detector
+repo_link: https://github.com/asharr-1shera23z/scam-sms-detector
 before_after:
   prompt: <one held-out SMS from eval.jsonl>
   base_output: <exact base output from comparison.json>

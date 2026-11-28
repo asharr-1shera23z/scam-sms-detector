@@ -12,8 +12,8 @@ You are helping a 2-person team finish a hackathon entry **today**. Read this fi
 ## The project in one paragraph
 An offline Qwen3-0.6B model, fine-tuned with LoRA, that reads one Pakistani SMS (Roman Urdu / English /
 code-mixed) and replies with exactly one JSON object `{"label": "scam"|"suspicious"|"safe", "type": "...",
-"reason": "one simple sentence"}`. It is quantized to Q4_K_M GGUF and runs through Ollama on an Intel Core i5
-8th-gen laptop, CPU only, Wi-Fi off. Demo is a Gradio page with red/yellow/green verdicts.
+"reason": "one simple sentence"}`. It is quantized to Q4_K_M GGUF and runs through Ollama on an Intel Core i5-1135G7
+(11th gen) laptop, CPU only, Wi-Fi off. Demo is a Gradio page with red/yellow/green verdicts.
 Users: Pakistani families, especially elderly relatives who receive fake BISP, JazzCash, courier and prize SMS.
 
 ## Key decisions (don't change these without asking the user)
@@ -73,7 +73,7 @@ flagged) · invalid_output (not valid JSON / unknown label). Four systems are co
 base Qwen3-0.6B, fine-tuned (notebook), fine-tuned Q4 in Ollama on the laptop.
 
 ## Environment notes
-- Team laptop: Windows, Intel Core i5 8th gen, CPU only. Use PowerShell syntax for commands given to the user
+- Team laptop: Windows, Intel Core i5-1135G7 (11th gen), CPU only. Use PowerShell syntax for commands given to the user
   (`$env:VAR="..."`, backtick line continuation). Training happens on Colab T4 (Kaggle T4 as backup).
 - Ollama API: `http://localhost:11434/api/chat`. Model name after import: `scam-sms`.
 - Set `num_thread` in `src/eval_ollama.py` and `src/app.py` to the laptop's physical core count.

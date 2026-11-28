@@ -105,6 +105,8 @@ def main():
                     it["source"] = f"synthetic:{model}"
                     rows.append(it)
             print(f"{label:10s} {desc[:50]:50s} batch {b + 1}/{batches}: {len(rows)} total")
+        if not rows:  # API failed: write nothing so a re-run retries this category
+            continue
         random.shuffle(rows)
         with open(path, "w", encoding="utf-8") as f:
             for r in rows:

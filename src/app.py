@@ -22,7 +22,7 @@ def check(sms):
         return "<p>Paste a message first.</p>"
     start = time.time()
     r = requests.post("http://localhost:11434/api/chat", timeout=300, json={
-        "model": MODEL, "stream": False, "keep_alive": "30m",
+        "model": MODEL, "stream": False, "think": False, "keep_alive": "30m",
         "options": {"temperature": 0, "num_predict": 120, "num_thread": 4},
         "messages": [{"role": "system", "content": SYSTEM},
                      {"role": "user", "content": mask_numbers(sms)}]}).json()

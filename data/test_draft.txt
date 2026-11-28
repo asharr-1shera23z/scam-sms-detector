@@ -1,0 +1,25 @@
+# Write the test SMS here, ONE message per line:   SMS text | type | reason
+# Lines starting with # are ignored. Do not use the | character inside the SMS.
+# Never write a real number or a real person's name. Then run:  python src/make_test.py
+# About 40% Roman Urdu, 30% English, 30% mixed. No Urdu script.
+
+[scam_seen]
+# need 30: BISP prize, JazzCash/Easypaisa block, bank KYC, job fee, lottery, courier fee,
+#          money sent by mistake, relative emergency, OTP theft  (3-4 of each)
+
+
+[scam_unseen]
+# need 15: 5 fake PTA SIM block, 5 fake FBR tax refund, 5 crypto/investment group
+PTA notice: aapki SIM band ho jayegi. Biometric verify karne ke liye 03XX-XXXXXXX pe call karein | fake PTA SIM block | PTA does not block SIMs through calls to personal mobile numbers.
+
+[suspicious]
+# need 15: unknown reward link, loan offer, "save my number", survey reward, pushy promo
+Free 50GB data! Claim your Eid gift now at bit.ly/zng-gift before midnight | unknown reward link | An unknown link promising a free gift is a common trick.
+
+[safe_everyday]
+# need 25: OTP, bank/wallet alert, delivery, telecom notice, family chat, school/office
+
+
+[safe_hard]
+# need 15: real messages that LOOK scary: debit alert + UAN helpline, congratulations, tracking link
+Your OTP for HBL login is 482913. Do not share it with anyone, including bank staff. | OTP | A normal one-time code that asks you not to share it.
