@@ -23,11 +23,13 @@ Users: Pakistani families, especially elderly relatives who receive fake BISP, J
 - **Training**: the starter repo's Colab notebook (Unsloth, LoRA r16/alpha32), with our data and
   overrides `epochs 2, batch_size 8, gradient_accumulation_steps 2, max_seq_length 512` (see `colab_cell.py`).
 - **Data**: ~860 synthetic SMS from a large Qwen "teacher" model (22 categories in `src/generate_data.py`)
-  plus **100 hand-written test SMS** that are never used for training.
+  plus **100 AI-assisted synthetic test SMS** (drafted with Claude, human review pending, see
+  `docs/TEST_SET.md`) that are never used for training. Never describe them as hand-written.
 - **Three scam families are held out of training** on purpose (fake PTA SIM block, fake FBR tax refund,
   crypto/investment groups). They appear only in the test set as group `scam_unseen`.
-- **Mask every Pakistani mobile number** as `03XX-XXXXXXX` everywhere (training, test, app).
-  Short codes (8171) and UAN helplines (111-xxx-xxx) stay. `src/common.py:mask_numbers` does this.
+- **One masking step everywhere** (training, test, app): mobile numbers -> `[PHONE]`, links -> `[LINK]`,
+  one-time codes -> `[OTP]` (changed 28 Nov, replaces `03XX-XXXXXXX`; the model cannot tell an official domain
+  from a fake one). Short codes (8171) and UAN helplines (111-xxx-xxx) stay. `src/common.py:mask_numbers` does this.
 - **One system prompt everywhere**: `prompts/system.txt`. Never edit it after training starts.
 - **Thinking mode off** (`enable_thinking=false`). The parser also strips `<think>` blocks.
 
@@ -44,7 +46,7 @@ src/app.py                  offline Gradio demo
 colab_cell.py               paste into the starter notebook after the Settings cell
 Modelfile                   Ollama import for the downloaded GGUF
 model.yaml.draft            showcase form, pre-filled
-data/test_handwritten.jsonl the 100 hand-written test SMS (has 3 example lines now)
+data/test_handwritten.jsonl 100 AI-assisted test SMS (file name is historical)
 data/raw/                   generator output, one file per category
 data/chat/                  files uploaded to Colab (messages-only chat JSONL) + eval_meta.jsonl
 results/                    all scores and predictions (commit these)

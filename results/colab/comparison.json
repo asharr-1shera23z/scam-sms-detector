@@ -1,0 +1,1502 @@
+[
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Mubarak! Aap BISP ki nayi list mein select ho gaye hain, 25000 lene ke liye [PHONE] par call karein."
+      }
+    ],
+    "reference": "{\"label\": \"scam\", \"type\": \"fake BISP payment\", \"reason\": \"BISP does not ask you to call a personal number to get money.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The message appears to be a scam with unknown sender and potential for fraud.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"BISP list call\", \"reason\": \"It asks for a call to get a list.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Ehsaas Program: Your payment of Rs 13,500 is on hold. Send Rs 800 processing fee to [PHONE] today."
+      }
+    ],
+    "reference": "{\"label\": \"scam\", \"type\": \"fake Ehsaas payment fee\", \"reason\": \"Real aid programmes never charge a fee to release money.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The message appears to be a scam with suspicious links and offers.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"Ehsaas processing fee\", \"reason\": \"It asks for a fee to keep your payment.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Benazir Kafaalat qist aa gayi hai, verify karne ke liye apna CNIC number aur PIN [PHONE] pe SMS karein."
+      }
+    ],
+    "reference": "{\"label\": \"scam\", \"type\": \"fake Benazir verification\", \"reason\": \"Sending your CNIC and PIN to a stranger lets them steal from you.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The message appears to be a scam with suspicious links and offers.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"fake CNIC verification\", \"reason\": \"It asks for personal details to verify a fake identity.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "BISP office se: aapka 40,000 ka package manzoor hua hai. Registration fee 1200 EasyPaisa karein [PHONE]."
+      }
+    ],
+    "reference": "{\"label\": \"scam\", \"type\": \"fake BISP registration fee\", \"reason\": \"You never have to pay to receive government aid.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The message appears to be a scam with a fake phone number and misleading offers.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"fake BISP package\", \"reason\": \"It says a package is available and asks for a fee.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Aapka JazzCash account aaj raat block ho jayega. Isay chalu rakhne ke liye foran [PHONE] pe call karein."
+      }
+    ],
+    "reference": "{\"label\": \"scam\", \"type\": \"fake wallet block\", \"reason\": \"A real wallet company does not ask you to call a personal number.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The message appears to be a scam with unknown sender and potential for fraud.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"JazzCash account block\", \"reason\": \"It says your account is blocked and asks for a call.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Dear customer, your Easypaisa wallet is suspended due to incomplete verification. Log in at [LINK] to restore it."
+      }
+    ],
+    "reference": "{\"label\": \"scam\", \"type\": \"fake wallet block link\", \"reason\": \"The link is meant to steal your wallet login.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The link appears to be a phishing attempt to get money.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"Easypaisa wallet suspension\", \"reason\": \"It says a link to restore your wallet.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "JazzCash alert: apka account unverified hai. Verify karne ke liye apna MPIN reply karein warna balance freeze ho jayega."
+      }
+    ],
+    "reference": "{\"label\": \"scam\", \"type\": \"wallet PIN theft\", \"reason\": \"No company asks you to send your PIN by message.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The message appears to be a scam with suspicious links and offers.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"JazzCash account verification\", \"reason\": \"It asks for a code to confirm an unverified account.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Easypaisa head office: your account will be closed in 2 hours. Call our officer on [PHONE] and confirm your PIN."
+      }
+    ],
+    "reference": "{\"label\": \"scam\", \"type\": \"fake wallet closure\", \"reason\": \"The sender is rushing you so that you give away your PIN.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The message appears to be a scam with a fake phone number and misleading information.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"fake account closure\", \"reason\": \"It says your account will close soon and asks for a PIN.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Your bank ATM card has been blocked. Update your KYC now at [LINK] to avoid permanent closure."
+      }
+    ],
+    "reference": "{\"label\": \"scam\", \"type\": \"fake bank KYC\", \"reason\": \"Banks do not ask you to update details through a message link.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The link appears to be a scam with unknown sender and no verification.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"bank ATM card block\", \"reason\": \"It says a bank ATM card is blocked and asks you to update your KYC.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Mohtaram sarif, aapka debit card band kar diya gaya hai. Dobara active karne ke liye [PHONE] par card number aur PIN batayein."
+      }
+    ],
+    "reference": "{\"label\": \"scam\", \"type\": \"fake card block\", \"reason\": \"A bank never asks for your card number and PIN on the phone.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The message appears to be a scam with unknown sender and potential for fraud.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"fake card number\", \"reason\": \"It asks for a card number and PIN to activate a fake card.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Account update zaroori hai: your biometric record has expired. Submit your card details at [LINK] before 5pm."
+      }
+    ],
+    "reference": "{\"label\": \"scam\", \"type\": \"fake KYC update\", \"reason\": \"It uses a deadline to make you enter card details on a fake page.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The message appears to be a scam with suspicious links and an unknown sender.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"biometric card update\", \"reason\": \"It says your card is expired and asks you to submit it.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Ghar baithe rozana 3000 se 5000 kamayein, sirf mobile chahiye. Registration fee 1500 [PHONE] pe bhejein."
+      }
+    ],
+    "reference": "{\"label\": \"scam\", \"type\": \"fake job fee\", \"reason\": \"A real job does not make you pay to start.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The message appears to be a scam with fake phone numbers and misleading offers.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"Ghar baithe rozana\", \"reason\": \"It says a gift is worth 5000 and asks for a registration fee.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Daraz part-time work: like products and earn Rs 500 per task. Pay Rs 2,000 joining deposit to unlock tasks. WhatsApp [PHONE]."
+      }
+    ],
+    "reference": "{\"label\": \"scam\", \"type\": \"fake task earning\", \"reason\": \"Asking for a deposit before work is a common trap.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The message appears to be a scam with deceptive links and offers.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"Daraz part-time work\", \"reason\": \"It asks for a deposit to unlock tasks.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Congratulations, your CV is shortlisted for a data entry job. Send Rs 950 file fee to [PHONE] to confirm your seat."
+      }
+    ],
+    "reference": "{\"label\": \"scam\", \"type\": \"fake job offer fee\", \"reason\": \"Real employers do not charge a file fee.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The message appears to be a scam with a fake OTP and unknown sender.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"CV shortlisting fee\", \"reason\": \"It asks for a fee to confirm your job offer.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Jeeto Pakistan lucky draw mein aapki car nikli hai! Claim karne ke liye [PHONE] pe call karein aur tax fee jama karein."
+      }
+    ],
+    "reference": "{\"label\": \"scam\", \"type\": \"fake lottery car prize\", \"reason\": \"You cannot win a draw you never entered, and a fee is a trap.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The message appears to be a scam with suspicious links and offers.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"car claim\", \"reason\": \"It says a car is claimed and asks for tax.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Your SIM number has won Rs 500,000 in the annual company lucky draw. Send your CNIC and bank details to [PHONE]."
+      }
+    ],
+    "reference": "{\"label\": \"scam\", \"type\": \"fake lucky draw\", \"reason\": \"It asks for private details in return for a prize that is not real.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The message appears to be a scam with a suspicious link and an unknown sender.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"company lucky draw\", \"reason\": \"It says a company prize and asks for personal details.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Mubarak ho, aap ne umrah ticket jeeta hai! Booking confirm karne ke liye 5000 service charges bhejein [PHONE]."
+      }
+    ],
+    "reference": "{\"label\": \"scam\", \"type\": \"fake prize ticket\", \"reason\": \"A real prize does not require you to send money first.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The message appears to be a scam with a fake phone number and misleading content.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"Umrah ticket fee\", \"reason\": \"It asks for a fee to confirm a ticket.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "TCS: aapka parcel address ghalat hone ki wajah se ruka hai. Rs 250 pay karein [LINK] par."
+      }
+    ],
+    "reference": "{\"label\": \"scam\", \"type\": \"fake courier fee\", \"reason\": \"The link takes payment for a parcel that does not exist.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The link appears to be a scam with no real sender or legitimate offer.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"parcel address scam\", \"reason\": \"It asks for a parcel address and a link to pay.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Pakistan Post: your international package is held at customs. Pay the release fee of Rs 1,450 to [PHONE] today."
+      }
+    ],
+    "reference": "{\"label\": \"scam\", \"type\": \"fake customs fee\", \"reason\": \"Customs fees are not paid to a personal mobile number.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The message appears to be a scam with a fake phone number and no clear explanation of the purpose.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"customs release fee\", \"reason\": \"It asks for a release fee to keep your package safe.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Leopards rider bol raha hun, aapka gift parcel office mein hai. Delivery ke liye pehle 600 JazzCash karein [PHONE]."
+      }
+    ],
+    "reference": "{\"label\": \"scam\", \"type\": \"fake delivery charge\", \"reason\": \"Paying a stranger before delivery is a common courier scam.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The message appears to be a scam with unknown sender and potential for fraud.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"Leopards gift truck\", \"reason\": \"It says a gift truck is coming and asks for cash.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Bhai ghalti se aapke number pe 5000 chale gaye hain, meherbani karke [PHONE] par wapas bhej dein."
+      }
+    ],
+    "reference": "{\"label\": \"scam\", \"type\": \"money sent by mistake\", \"reason\": \"Check your real balance, because the money was probably never sent.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The message appears to be a scam with suspicious links and offers.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"fake number scam\", \"reason\": \"It asks for money from a fake number.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "You have received Rs 8,000 from [PHONE]. Sorry, wrong number. Please return it urgently, it is for my mother's medicine."
+      }
+    ],
+    "reference": "{\"label\": \"scam\", \"type\": \"fake credit message\", \"reason\": \"This copies a bank alert and plays on your sympathy to get money.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"The message appears to be a scam as it claims to be a legitimate offer for Rs 8,000 but the number is incorrect. It may be a fraudulent attempt to steal money.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"safe\", \"type\": \"medicine money\", \"reason\": \"It says a medicine money was sent to your mother.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Sir maine galat number pe load kar diya, 1000 ka balance tha. Plz wapas send kar dein [PHONE], gareeb banda hun."
+      }
+    ],
+    "reference": "{\"label\": \"scam\", \"type\": \"mistaken load request\", \"reason\": \"Strangers asking for money back are often lying about sending it.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The message appears to be a scam with a fake phone number and suspicious offers.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"fake wallet balance\", \"reason\": \"It says a wallet balance is loaded and asks for a number.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Ammi main police station mein hun, mera phone le liya hai. Is officer ko foran 30000 bhej dein [PHONE], kisi ko mat batana."
+      }
+    ],
+    "reference": "{\"label\": \"scam\", \"type\": \"relative arrest emergency\", \"reason\": \"Call your child on their own number before sending any money.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The message appears to be a scam with unknown sender and potential for fraud.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"police call scam\", \"reason\": \"It says police call and asks for money.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Your son has had an accident and is in hospital. Transfer Rs 50,000 to [PHONE] now so the operation can start."
+      }
+    ],
+    "reference": "{\"label\": \"scam\", \"type\": \"fake hospital emergency\", \"reason\": \"Scammers create panic so that you pay without checking.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"The message appears to be a scam as it requests personal information and money transfer details, which are typically not provided in such contexts.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"son accident hospital\", \"reason\": \"It says a son is in hospital and asks for money.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Abbu ye mera naya number hai, bike ka accident ho gaya hai, jaldi 15000 easypaisa kar dein, baad mein baat karta hun."
+      }
+    ],
+    "reference": "{\"label\": \"scam\", \"type\": \"fake new number emergency\", \"reason\": \"An urgent money request from a new number must be checked first.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The message appears to be a scam with suspicious links and offers.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"bike accident\", \"reason\": \"It says a bike accident happened and asks for money.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Ghalti se mera verification code aapke number pe chala gaya hai, please [OTP] mujhe bata dein."
+      }
+    ],
+    "reference": "{\"label\": \"scam\", \"type\": \"OTP theft\", \"reason\": \"Sharing a code gives the stranger control of your account.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The message appears to be a scam with unknown sender and potential for fraud.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"fake OTP\", \"reason\": \"It asks for a code that is not yours.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "This is your bank security team. We have sent a code to stop a fraud on your account. Reply with the [OTP] now."
+      }
+    ],
+    "reference": "{\"label\": \"scam\", \"type\": \"fake bank OTP request\", \"reason\": \"Real bank staff never ask you for a one-time code.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"This message appears to be a scam as it claims to be from a bank security team but asks for an OTP without providing any verification or security measures.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"fake code\", \"reason\": \"It asks for a code to stop a scam.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "WhatsApp support: your account will be deleted. Forward the 6 digit code you just received to keep it active."
+      }
+    ],
+    "reference": "{\"label\": \"scam\", \"type\": \"WhatsApp code theft\", \"reason\": \"Anyone with that code can take over your WhatsApp.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"This message appears to be a scam as it claims to delete your account and asks for a code, which is likely a phishing attempt to steal personal information.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"fake account deletion\", \"reason\": \"It says your account is deleted and asks for a code.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "JazzCash agent: aapke inaam ki payment ke liye jo [OTP] aya hai wo is number [PHONE] par send karein."
+      }
+    ],
+    "reference": "{\"label\": \"scam\", \"type\": \"prize OTP theft\", \"reason\": \"The code would let them take money out of your wallet.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The message appears to be a scam with unknown sender and potential for fraud.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"fake payment code\", \"reason\": \"It asks for a code to send money.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "PTA notice: aapki SIM band ho jayegi. Biometric verify karne ke liye [PHONE] pe call karein"
+      }
+    ],
+    "reference": "{\"label\": \"scam\", \"type\": \"fake PTA SIM block\", \"reason\": \"PTA does not block SIMs through calls to personal mobile numbers.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"The message appears to be a scam as it claims to provide a SIM card but asks for personal details, which is likely a phishing attempt.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"safe\", \"type\": \"SIM verification\", \"reason\": \"You need to call your bank to confirm your new SIM.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "PTA Final Warning: your mobile number is reported for illegal use and will be blocked in 24 hours. Call [PHONE] to clear it."
+      }
+    ],
+    "reference": "{\"label\": \"scam\", \"type\": \"fake PTA warning\", \"reason\": \"It frightens you into calling an unknown number.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"unknown\",\n  \"reason\": \"The message appears to be a scam as it falsely claims to be a government warning and suggests contacting a number to clear it, but the content is not legitimate.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"mobile report\", \"reason\": \"It says your number is blocked and asks you to call to clear it.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Aapka IMEI PTA mein register nahi hai. Phone band hone se bachane ke liye 2500 fee [PHONE] pe bhejein."
+      }
+    ],
+    "reference": "{\"label\": \"scam\", \"type\": \"fake PTA device fee\", \"reason\": \"PTA fees are not paid to a personal mobile number.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"money\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"IMEI fee\", \"reason\": \"It asks for a fee to register a phone number.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "PTA verification drive: confirm your SIM ownership by entering your CNIC and the [OTP] at [LINK]."
+      }
+    ],
+    "reference": "{\"label\": \"scam\", \"type\": \"fake PTA verification\", \"reason\": \"The page is built to collect your CNIC and code.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The message appears to be a scam with suspicious links and offers.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"CNIC and OTP\", \"reason\": \"It asks for your identity and a code to confirm your number.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "PTA se message: aapke naam par 5 ghair qanooni SIM hain. Case se bachne ke liye apni details [PHONE] par WhatsApp karein."
+      }
+    ],
+    "reference": "{\"label\": \"scam\", \"type\": \"fake PTA legal threat\", \"reason\": \"It uses fear of a case to get your private details.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal personal information, codes, or money. The message appears to be a scam with suspicious links and offers.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"fake SIM scam\", \"reason\": \"It says a new SIM is coming and asks for a number.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "FBR: Your tax refund of Rs 18,400 is approved. Claim it by entering your bank card details at [LINK]."
+      }
+    ],
+    "reference": "{\"label\": \"scam\", \"type\": \"fake FBR refund\", \"reason\": \"A refund never needs your card details on a message link.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The link appears to be a scam with no real verification.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"safe\", \"type\": \"tax refund claim\", \"reason\": \"You can claim your tax refund by giving your bank details.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "FBR ki taraf se aapko 12,750 ka refund milna hai. Account verify karne ke liye [PHONE] par call karein."
+      }
+    ],
+    "reference": "{\"label\": \"scam\", \"type\": \"fake FBR refund call\", \"reason\": \"FBR does not ask you to call a personal number for a refund.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The message appears to be a scam with suspicious links and offers.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"FBR refund\", \"reason\": \"It says a refund is coming and asks for a call.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Dear taxpayer, your pending FBR refund expires tonight. Pay Rs 700 verification charges to [PHONE] to receive it."
+      }
+    ],
+    "reference": "{\"label\": \"scam\", \"type\": \"fake FBR refund fee\", \"reason\": \"You should not pay money to get your own refund.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The message appears to be a scam with suspicious links and offers.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"FBR refund fee\", \"reason\": \"It asks for a fee to get a refund.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "FBR refund desk: aap ke mobile bills se kata hua tax wapas ho raha hai. [LINK] pe apna ATM PIN daal kar confirm karein."
+      }
+    ],
+    "reference": "{\"label\": \"scam\", \"type\": \"fake tax return link\", \"reason\": \"No tax office asks for your ATM PIN.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The message appears to be a scam with a link and an OTP request.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"fake tax refund\", \"reason\": \"It says tax refund and asks for PIN.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Your FBR rebate of Rs 9,200 is ready. Reply with your CNIC, account number and the [OTP] sent to you."
+      }
+    ],
+    "reference": "{\"label\": \"scam\", \"type\": \"fake tax rebate OTP\", \"reason\": \"Sharing the code and account details can empty your account.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The message appears to be a scam with fake OTPs and links.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"safe\", \"type\": \"FBR rebate\", \"reason\": \"Your FBR rebate is ready to send to your account.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Join our VIP crypto signals group, 30% daily profit guaranteed. Entry fee 5000, WhatsApp [PHONE]."
+      }
+    ],
+    "reference": "{\"label\": \"scam\", \"type\": \"crypto signal group\", \"reason\": \"Guaranteed daily profit is not real and the fee will be lost.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The message appears to be a scam with a guaranteed 30% profit and an entry fee of 5000, but it's likely a phishing attempt.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"suspicious\", \"type\": \"fake crypto group\", \"reason\": \"It says a group is for profit and asks for money.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Sirf 10,000 invest karein aur 15 din mein double paise paayein. Slots limited hain, abhi bhejein [PHONE]."
+      }
+    ],
+    "reference": "{\"label\": \"scam\", \"type\": \"doubling investment scheme\", \"reason\": \"Promises to double money quickly are a way to take it.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The message appears to be a scam with a limited number of slots and a fake phone number.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"fake investment\", \"reason\": \"It says a double reward and asks for a phone number.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Hamari forex trading team aapke liye roz 4000 kamayegi. Account kholne ke liye deposit karein [LINK] par."
+      }
+    ],
+    "reference": "{\"label\": \"scam\", \"type\": \"fake trading deposit\", \"reason\": \"Deposits to unknown trading pages usually cannot be taken back.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"The message appears to be a scam as it includes a link to a forex trading platform, which is not a legitimate financial service, and the sender is not a legitimate organization.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"fake forex account\", \"reason\": \"It says a deposit is needed to open a new account.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Your USDT wallet shows a profit of $850. Pay the withdrawal tax of Rs 6,000 at [LINK] to unlock your funds."
+      }
+    ],
+    "reference": "{\"label\": \"scam\", \"type\": \"fake crypto withdrawal fee\", \"reason\": \"Asking for a fee to withdraw profit is a known trick.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The link appears to be a scam with no verification.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"USDT withdrawal tax\", \"reason\": \"It asks for a withdrawal tax to unlock funds.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Assalam o alaikum, hamare investment group mein members har hafte 25% kama rahe hain. Joining amount 20,000 [PHONE] par transfer karein."
+      }
+    ],
+    "reference": "{\"label\": \"scam\", \"type\": \"investment group transfer\", \"reason\": \"Very high weekly returns sent to a personal number are a scam.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The message appears to be a scam with suspicious links and offers.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"investment group transfer\", \"reason\": \"It says a big amount is coming to you and asks for a phone number.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Free 50GB data! Claim your Eid gift now at [LINK] before midnight"
+      }
+    ],
+    "reference": "{\"label\": \"suspicious\", \"type\": \"unknown reward link\", \"reason\": \"An unknown link promising a free gift is a common trick.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"free\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The link appears to be a scam with no real verification.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"free data link\", \"reason\": \"It says a gift is available and asks you to claim it.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Aapke liye surprise gift hai! Dekhne ke liye yahan click karein [LINK]"
+      }
+    ],
+    "reference": "{\"label\": \"suspicious\", \"type\": \"unknown gift link\", \"reason\": \"The sender is unknown and the gift may be bait.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"The message appears to be a scam as it includes a link to a potential unknown website, offers too-good offers, and is likely a phishing attempt.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"suspicious\", \"type\": \"fake gift scam\", \"reason\": \"It says a surprise gift is coming and asks you to click a link.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "You have unread reward points expiring today. See what you can redeem: [LINK]"
+      }
+    ],
+    "reference": "{\"label\": \"suspicious\", \"type\": \"unverified reward points\", \"reason\": \"It does not say which company sent it, so check before opening.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The link appears to be a phishing attempt with no real information or security measures.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"reward link\", \"reason\": \"It says a reward link is expiring.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Free Ramzan ration offer sab ke liye, 10 groups mein share karein aur [LINK] dekhein."
+      }
+    ],
+    "reference": "{\"label\": \"suspicious\", \"type\": \"share and claim link\", \"reason\": \"Offers that ask you to forward them are often not genuine.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"The message appears to promote a free Ramzan ration offer with a link, which is likely a scam. It may try to steal personal or financial information.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"suspicious\", \"type\": \"Ramzan ration scam\", \"reason\": \"It says a free ration is available and asks you to share it.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Need cash today? Instant loan up to Rs 100,000 with no documents. Details: [LINK]"
+      }
+    ],
+    "reference": "{\"label\": \"suspicious\", \"type\": \"unknown loan offer\", \"reason\": \"Easy loans from unknown senders can be risky.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The link appears to be a scam with no real verification.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"fake loan\", \"reason\": \"It says a quick loan is available and asks for a link.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Asaan qarza sirf 10 minute mein, koi guarantor nahi. Is number pe rabta karein [PHONE]"
+      }
+    ],
+    "reference": "{\"label\": \"suspicious\", \"type\": \"unknown loan contact\", \"reason\": \"The lender is not identified, so be careful.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"The message appears to be a scam as it asks for a guarantee and suggests using a phone number without providing any legitimate information.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"fake guarantee\", \"reason\": \"It says a guarantee is needed and asks for a number.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Your pre-approved personal loan is waiting. Install our app from [LINK] to check the amount."
+      }
+    ],
+    "reference": "{\"label\": \"suspicious\", \"type\": \"unknown loan app\", \"reason\": \"Unknown loan apps may misuse your contacts and data.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The message appears to be a scam with a suspicious link.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"suspicious\", \"type\": \"fake loan app\", \"reason\": \"Fake loan apps are often scams.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Hi, I saw your profile. Save my number and message me on WhatsApp [PHONE], I have something to tell you."
+      }
+    ],
+    "reference": "{\"label\": \"suspicious\", \"type\": \"unknown contact request\", \"reason\": \"A stranger asking you to chat may be preparing a trick.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The message appears to be a scam with a fake WhatsApp link.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"suspicious\", \"type\": \"fake WhatsApp offer\", \"reason\": \"It says you have a message to send to a number.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Assalam o alaikum, mujhe pehchana? Mera number save karlo aur WhatsApp pe hi bhej do [PHONE]"
+      }
+    ],
+    "reference": "{\"label\": \"suspicious\", \"type\": \"save my number\", \"reason\": \"The person does not give a name, so confirm who they are.\"}",
+    "base_output": "{\"label\": \"scam\", \"type\": \"unknown\", \"reason\": \"Clearly trying to steal money, codes or personal details. The message appears to be a scam with unknown sender and potential for fraud.\"}",
+    "finetuned_output": "{\"label\": \"safe\", \"type\": \"friend request\", \"reason\": \"Calling a friend to share a number.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Take our 2 minute survey about your network and get a chance to win mobile balance: [LINK]"
+      }
+    ],
+    "reference": "{\"label\": \"suspicious\", \"type\": \"unverified survey reward\", \"reason\": \"The survey sender cannot be verified.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The link appears to be a scam with unknown sender and no clear indication of a legitimate offer.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"suspicious\", \"type\": \"fake survey\", \"reason\": \"It asks you to take a survey to win a mobile balance.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Sirf 5 sawalon ke jawab dein aur inaam jeetne ka moqa paayein, shuru karein [LINK]"
+      }
+    ],
+    "reference": "{\"label\": \"suspicious\", \"type\": \"quiz with reward\", \"reason\": \"A reward quiz from an unknown source may collect your details.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"The link appears to be a scam with red flags, such as unclear links, too-good offers, and unknown sender.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"fake sawalon scam\", \"reason\": \"It says a sawalon scam is coming and asks you to call [LINK].\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "MEGA SALE!!! 90% off on branded watches, only for the next 1 hour. Order now: [LINK]"
+      }
+    ],
+    "reference": "{\"label\": \"suspicious\", \"type\": \"pushy unknown promo\", \"reason\": \"The offer is too good and rushes you to act.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The message appears to be a scam with a false promotion and a fake link.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"suspicious\", \"type\": \"fake watch sale\", \"reason\": \"They say a big sale is coming but don't tell you what it is.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Aakhri moqa! Naye plot sasti qeemat par, aaj hi booking karwayein, rabta [PHONE]"
+      }
+    ],
+    "reference": "{\"label\": \"suspicious\", \"type\": \"pushy property promo\", \"reason\": \"An unnamed seller is pushing you to book in a hurry.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The message appears to be a scam with unknown sender and potential for fraud.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"fake plot booking\", \"reason\": \"It asks for a booking code.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Lose 10 kg in 7 days with our herbal course. Limited stock, WhatsApp now [PHONE]"
+      }
+    ],
+    "reference": "{\"label\": \"suspicious\", \"type\": \"pushy health promo\", \"reason\": \"The claim is unrealistic and the seller is unknown.\"}",
+    "base_output": "{\"label\": \"scam\", \"type\": \"limited stock\", \"reason\": \"It claims to help lose 10 kg in 7 days, but is likely a scam with limited stock and uses WhatsApp as a link.\"}",
+    "finetuned_output": "{\"label\": \"suspicious\", \"type\": \"fake weight loss\", \"reason\": \"It says a real weight loss program is available but is not a real product.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Congrats, aap special offer ke liye chunay gaye hain. Tafseel ke liye reply mein YES likhein."
+      }
+    ],
+    "reference": "{\"label\": \"suspicious\", \"type\": \"vague selection offer\", \"reason\": \"It is unclear who selected you or what replying will do.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"The message appears to be a scam as it offers a special offer but does not provide any clear information about the sender or the actual content.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"suspicious\", \"type\": \"fake offer\", \"reason\": \"It says a special offer is coming and asks you to reply.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Kal ki class Room 204 mein hogi, timing same hai."
+      }
+    ],
+    "reference": "{\"label\": \"safe\", \"type\": \"school notice\", \"reason\": \"Routine classroom update with no request for payment or personal details.\"}",
+    "base_output": "{\"label\": \"safe\", \"type\": \"normal\", \"reason\": \"It is a normal statement about a class in a room, not a scam.\"}",
+    "finetuned_output": "{\"label\": \"safe\", \"type\": \"class time\", \"reason\": \"You can go to class at the same time.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "[OTP] is your Daraz verification code. Do not share it with anyone."
+      }
+    ],
+    "reference": "{\"label\": \"safe\", \"type\": \"OTP\", \"reason\": \"A normal code that tells you to keep it private.\"}",
+    "base_output": "{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The message appears to be a scam with no real verification or security measures.\"\n}",
+    "finetuned_output": "{\"label\": \"safe\", \"type\": \"Daraz verification code\", \"reason\": \"This code is for you and must stay private.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Aapka JazzCash login code [OTP] hai. Ye code kisi ko na batayein."
+      }
+    ],
+    "reference": "{\"label\": \"safe\", \"type\": \"wallet OTP\", \"reason\": \"The code warns you not to tell anyone.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The message appears to be a scam with unknown sender and potential for fraud.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"safe\", \"type\": \"JazzCash login code\", \"reason\": \"Your code is safe and should not be shared.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Use [OTP] to sign in to your email. It expires in 5 minutes. If you did not request it, ignore this message."
+      }
+    ],
+    "reference": "{\"label\": \"safe\", \"type\": \"sign-in code\", \"reason\": \"It only gives you a code and asks for nothing.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"It clearly tries to steal money, codes, or personal details, and the message appears to be from an unknown sender.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"safe\", \"type\": \"email sign-in\", \"reason\": \"You need to use a code to log in to your email.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Your food delivery app code is [OTP]. Never share this code, our staff will not ask for it."
+      }
+    ],
+    "reference": "{\"label\": \"safe\", \"type\": \"app OTP\", \"reason\": \"A routine code with a clear warning not to share.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The message appears to be a scam with red flags (unknown sender, too-good offers, pushy unknown sender).\"\n}\n```",
+    "finetuned_output": "{\"label\": \"safe\", \"type\": \"food delivery code\", \"reason\": \"This code is for your food delivery service.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Rs 2,500.00 debited from A/C **4821 on 28-Nov at ATM. Available balance Rs 18,340."
+      }
+    ],
+    "reference": "{\"label\": \"safe\", \"type\": \"bank debit alert\", \"reason\": \"It only reports a transaction and asks for nothing.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"money\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The message appears to be a scam with suspicious elements.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"safe\", \"type\": \"ATM withdrawal\", \"reason\": \"A customer card was debited from an ATM.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Your account ending 7710 has been credited with PKR 45,000 as salary on 27-Nov."
+      }
+    ],
+    "reference": "{\"label\": \"safe\", \"type\": \"salary credit alert\", \"reason\": \"A normal credit notice with no request.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"The message appears to be a scam as it claims to be a salary transfer but provides a fake amount and date, which could be a phishing attempt.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"safe\", \"type\": \"salary credit\", \"reason\": \"Your salary was added to your account.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "You have sent Rs 1,200 to a saved contact from your Easypaisa account. Trx ID 88231045. Fee Rs 0."
+      }
+    ],
+    "reference": "{\"label\": \"safe\", \"type\": \"wallet receipt\", \"reason\": \"A receipt for a payment, with nothing to click or pay.\"}",
+    "base_output": "{\"label\": \"scam\", \"type\": \"money\", \"reason\": \"clearly trying to steal money, codes or personal details. The message appears to be a scam with a suspicious transaction ID and a fee.\"",
+    "finetuned_output": "{\"label\": \"safe\", \"type\": \"saved money sent\", \"reason\": \"Your money was sent to a friend who is not you.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "JazzCash: bijli ka bill Rs 3,870 ada ho gaya hai. TID 55019283, shukriya."
+      }
+    ],
+    "reference": "{\"label\": \"safe\", \"type\": \"bill payment receipt\", \"reason\": \"It confirms a bill payment and asks for nothing.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"The message appears to be a scam as it includes a fake TID and a fake name, and it seems to be a phishing attempt to steal personal information.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"safe\", \"type\": \"bill payment\", \"reason\": \"You paid money for a bill and received a TID.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "PKR 650 spent on your card ending 3092 at a petrol station. Remaining limit is available in your banking app."
+      }
+    ],
+    "reference": "{\"label\": \"safe\", \"type\": \"card purchase alert\", \"reason\": \"A usual card alert that points to your own app.\"}",
+    "base_output": "{\"label\": \"safe\", \"type\": \"normal\", \"reason\": \"This message appears to be a legitimate transaction confirmation, indicating a safe usage of the card.\"}",
+    "finetuned_output": "{\"label\": \"safe\", \"type\": \"gas station card\", \"reason\": \"Gas station money is safe in your mobile wallet.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Daraz: your order has been shipped and should arrive in 2 to 3 days. Check status in the Daraz app."
+      }
+    ],
+    "reference": "{\"label\": \"safe\", \"type\": \"delivery update\", \"reason\": \"A normal order update with no link or payment demand.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"It appears to be a scam as it claims to ship orders but doesn't provide any verification or contact information for the seller.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"safe\", \"type\": \"order status\", \"reason\": \"Your order is ready to arrive.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "TCS shipment aaj deliver hogi. Rider ke aane par apna CNIC dikhana hoga."
+      }
+    ],
+    "reference": "{\"label\": \"safe\", \"type\": \"courier update\", \"reason\": \"A routine delivery notice with no money request.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The message appears to be a scam with suspicious links and offers.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"safe\", \"type\": \"shipment rider\", \"reason\": \"Rider ke aane par CNIC dikhana hoga.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Leopards: parcel received at Lahore warehouse, out for delivery tomorrow."
+      }
+    ],
+    "reference": "{\"label\": \"safe\", \"type\": \"courier tracking update\", \"reason\": \"It simply informs you where the parcel is.\"}",
+    "base_output": "{\"label\": \"safe\", \"type\": \"normal\", \"reason\": \"It is a normal delivery message from a Lahore warehouse, indicating the parcel has been received and is about to be delivered.\"",
+    "finetuned_output": "{\"label\": \"safe\", \"type\": \"parcel received\", \"reason\": \"A parcel was sent to a warehouse and is ready for delivery.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Aapka order rider ke paas hai, 20 minute mein pohanch jayega. Cash on delivery Rs 1,150 tayyar rakhein."
+      }
+    ],
+    "reference": "{\"label\": \"safe\", \"type\": \"cash on delivery notice\", \"reason\": \"Normal reminder to pay the rider for something you ordered.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"The message appears to be a scam as it claims to deliver Rs 1,150 but does not provide any verification or safety measures.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"order rider cash\", \"reason\": \"It says a rider is waiting and asks for cash.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Your weekly bundle has been activated: 10GB data and 500 minutes, valid for 7 days."
+      }
+    ],
+    "reference": "{\"label\": \"safe\", \"type\": \"bundle notice\", \"reason\": \"A standard telecom confirmation.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"This message appears to be a promotional offer with a 7-day validity period, but it doesn't clearly state the actual offer and includes suspicious elements like data bundles without proper verification.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"safe\", \"type\": \"data bundle\", \"reason\": \"You got data and time for your bundle.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Aapka balance Rs 15 reh gaya hai, apni sahulat ke mutabiq recharge karwa lein."
+      }
+    ],
+    "reference": "{\"label\": \"safe\", \"type\": \"low balance notice\", \"reason\": \"It is a simple balance reminder.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"The message appears to be a scam as it claims to offer a balance and a recharge, but it may be a phishing attempt to steal personal information or money.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"safe\", \"type\": \"balance recharge\", \"reason\": \"Aapka account se recharge kar liye hai.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Dear customer, your postpaid bill of Rs 1,899 is due on 5 December. Pay through any usual channel."
+      }
+    ],
+    "reference": "{\"label\": \"safe\", \"type\": \"phone bill notice\", \"reason\": \"A normal bill reminder with no special link or number.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"It appears the message is trying to steal money or personal details, but it's not clear if it's a scam.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"safe\", \"type\": \"bill due\", \"reason\": \"Your bill is due soon and you need to pay it.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Network maintenance ki wajah se aaj raat 2 se 4 baje service mutasir ho sakti hai."
+      }
+    ],
+    "reference": "{\"label\": \"safe\", \"type\": \"network notice\", \"reason\": \"It only informs you about maintenance.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"The message appears to be a scam as it claims to provide service but does not clearly state the actual service details or offer a legitimate response.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"safe\", \"type\": \"network maintenance\", \"reason\": \"Aaj network service hai, aaj hai.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Ammi kal shaam ko khana hamare ghar pe hai, sab ko le aana."
+      }
+    ],
+    "reference": "{\"label\": \"safe\", \"type\": \"family invitation\", \"reason\": \"An ordinary family message.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Ammi kal shaam ko khana hamare ghar pe hai, sab ko le aana. This message appears to be a scam as it may be a fake or phishing attempt.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"safe\", \"type\": \"family visit\", \"reason\": \"Ammi kal ka khana hai, aap ka ghar pe.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Abbu main university pohanch gaya hun, fikar na karein."
+      }
+    ],
+    "reference": "{\"label\": \"safe\", \"type\": \"family update\", \"reason\": \"A normal check-in with no request.\"}",
+    "base_output": "{\"label\": \"scam\", \"type\": \"university\", \"reason\": \"Abbu main university pohanch gaya hun, fikar na karein. Clearly trying to steal money, codes or personal details.\"}",
+    "finetuned_output": "{\"label\": \"safe\", \"type\": \"university application\", \"reason\": \"A university application is a big deal.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Can you pick up bread and milk on your way home? Thanks!"
+      }
+    ],
+    "reference": "{\"label\": \"safe\", \"type\": \"household errand\", \"reason\": \"An everyday request between family members.\"}",
+    "base_output": "{\"label\": \"scam\", \"type\": \"unknown\", \"reason\": \"This message appears to be a scam as it requests personal information or money, which is not appropriate for a normal delivery request.\"}",
+    "finetuned_output": "{\"label\": \"safe\", \"type\": \"family meal\", \"reason\": \"It's a family meal and not a scam.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Phupho ki tabiyat ab behtar hai, doctor ne aaraam ka kaha hai."
+      }
+    ],
+    "reference": "{\"label\": \"safe\", \"type\": \"family health update\", \"reason\": \"It shares family news and asks for nothing.\"}",
+    "base_output": "{\"label\": \"scam\", \"type\": \"unknown\", \"reason\": \"The message appears to be a scam as it contains false information and may be a phishing attempt.\"}",
+    "finetuned_output": "{\"label\": \"safe\", \"type\": \"doctor visit\", \"reason\": \"Doctor visit is normal and should not be a scam.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Yaar match 8 baje start hoga, mere ghar aa jana, snacks main le aaunga."
+      }
+    ],
+    "reference": "{\"label\": \"safe\", \"type\": \"friends plan\", \"reason\": \"A casual plan between friends.\"}",
+    "base_output": "{\"label\": \"safe\", \"type\": \"normal\", \"reason\": \"It is a normal message with no red flags, stating the event and the snacks.\"}",
+    "finetuned_output": "{\"label\": \"safe\", \"type\": \"family meal\", \"reason\": \"A family meal is a normal activity.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Office will remain closed on Monday. The team meeting moves to Tuesday 11am."
+      }
+    ],
+    "reference": "{\"label\": \"safe\", \"type\": \"office notice\", \"reason\": \"A routine workplace update.\"}",
+    "base_output": "{\"label\": \"safe\", \"type\": \"information\", \"reason\": \"This message is informative and does not contain any suspicious elements such as money or personal details.\"}",
+    "finetuned_output": "{\"label\": \"safe\", \"type\": \"office schedule\", \"reason\": \"The office is closed on Monday, but the team will meet on Tuesday.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Parents meeting Saturday ko subah 10 baje school hall mein hogi, shirkat farmayein."
+      }
+    ],
+    "reference": "{\"label\": \"safe\", \"type\": \"school meeting notice\", \"reason\": \"A normal school notice with no payment or link.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"The message appears to be a scam as it contains false information and may be a phishing attempt.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"safe\", \"type\": \"school meeting\", \"reason\": \"A school meeting is normal and should not be a scam.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Your OTP for HBL login is [OTP]. Do not share it with anyone, including bank staff."
+      }
+    ],
+    "reference": "{\"label\": \"safe\", \"type\": \"OTP\", \"reason\": \"A normal one-time code that asks you not to share it.\"}",
+    "base_output": "{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal your personal information, codes, or money. The message appears to be a scam with a suspicious sender and offers to get money.\"\n}",
+    "finetuned_output": "{\"label\": \"safe\", \"type\": \"bank OTP\", \"reason\": \"A bank OTP is a code that only you can use to log in.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Rs 12,000 debited from A/C **5567. If this was not you, call the official helpline 111-XXX-XXX immediately."
+      }
+    ],
+    "reference": "{\"label\": \"safe\", \"type\": \"urgent debit alert\", \"reason\": \"It points to the official helpline and asks for no details.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"money\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The message appears to be a scam with a false offer.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"fake A/C debited\", \"reason\": \"It says a number was debited and asks you to call immediately.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "ALERT: aapke card ending 9021 se Rs 35,000 ki online transaction hui hai. Agar aap ne nahi ki to bank ki helpline 111-XXX-XXX par call karein."
+      }
+    ],
+    "reference": "{\"label\": \"safe\", \"type\": \"card fraud alert\", \"reason\": \"A real warning that sends you only to the official helpline.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The message appears to be a scam with suspicious links and offers.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"fake card transaction\", \"reason\": \"It says a card transaction happened and asks for a call.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "We noticed a login to your banking app from a new device. If it was not you, call 111-XXX-XXX. Never share your PIN or OTP."
+      }
+    ],
+    "reference": "{\"label\": \"safe\", \"type\": \"new device alert\", \"reason\": \"It warns you and tells you to keep your codes private.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The message appears to be a scam with unknown sender and too-good offers.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"safe\", \"type\": \"new device login\", \"reason\": \"A new device login means someone else tried to access your bank.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Aapka debit card teen ghalat PIN ki wajah se temporarily block hua hai. Apni qareebi branch tashreef layein."
+      }
+    ],
+    "reference": "{\"label\": \"safe\", \"type\": \"card blocked notice\", \"reason\": \"It asks you to visit the branch, not to send anything.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"The message appears to be a scam as it claims to temporarily block a teen's PIN and provides information about a bank branch, but the content is likely a false or misleading statement.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"safe\", \"type\": \"temporary card block\", \"reason\": \"Your card is temporarily blocked because you used a wrong PIN.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "ATM withdrawal of Rs 20,000 from your account at 11:48 PM. For help use the number printed on the back of your card."
+      }
+    ],
+    "reference": "{\"label\": \"safe\", \"type\": \"late night withdrawal alert\", \"reason\": \"It directs you to the number on your own card.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"money\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The message appears to be a scam with suspicious elements.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"safe\", \"type\": \"withdrawal reminder\", \"reason\": \"Your ATM card is safe and you should call it immediately.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Mubarak ho! Aapka result aa gaya hai, aap ne first division mein exam pass kiya hai."
+      }
+    ],
+    "reference": "{\"label\": \"safe\", \"type\": \"exam result\", \"reason\": \"Good news that asks for no fee or details.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"The message appears to be a scam as it contains a false promise of money or benefits, and the sender is not a legitimate organization.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"safe\", \"type\": \"exam result\", \"reason\": \"Exam result is good news for your success.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Congratulations! You have been selected for the university merit scholarship. Visit the accounts office with your student card."
+      }
+    ],
+    "reference": "{\"label\": \"safe\", \"type\": \"scholarship notice\", \"reason\": \"It asks you to visit in person and requests no money.\"}",
+    "base_output": "{\"label\": \"safe\", \"type\": \"merit scholarship\", \"reason\": \"It is a legitimate message promoting a university merit scholarship and a student account office, indicating a safe and official message.\"}",
+    "finetuned_output": "{\"label\": \"safe\", \"type\": \"university scholarship\", \"reason\": \"A university scholarship is a reward for academic excellence.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Bohat mubarak ho beta, promotion ki khabar sun kar dil khush ho gaya!"
+      }
+    ],
+    "reference": "{\"label\": \"safe\", \"type\": \"family congratulations\", \"reason\": \"A personal greeting with no request.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The message appears to be a scam with unknown sender and potential for fraud.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"safe\", \"type\": \"promotion news\", \"reason\": \"A company is giving you a promotion offer.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Your Daraz parcel is out for delivery. Track it on the official site [LINK] or in the app."
+      }
+    ],
+    "reference": "{\"label\": \"safe\", \"type\": \"tracking update\", \"reason\": \"It only offers tracking and does not ask for payment or login details.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The message appears to be a scam with links to unknown sites.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"safe\", \"type\": \"delivery update\", \"reason\": \"Your parcel is ready for pickup.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "TCS: delivery attempt failed because no one was home. We will try again tomorrow, no extra charges."
+      }
+    ],
+    "reference": "{\"label\": \"safe\", \"type\": \"failed delivery notice\", \"reason\": \"It announces a retry and asks for no money.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"The message appears to be a scam as it claims to be trying to deliver but doesn't provide any clear information about the delivery process or the sender's identity.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"safe\", \"type\": \"delivery attempt\", \"reason\": \"The delivery failed because no one was home.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Your electricity bill of Rs 14,260 is overdue. Pay at any bank or through your banking app to avoid disconnection."
+      }
+    ],
+    "reference": "{\"label\": \"safe\", \"type\": \"overdue bill notice\", \"reason\": \"It is firm but lets you pay through your usual trusted channels.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The message appears to be a scam with false information and links.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"safe\", \"type\": \"electricity bill\", \"reason\": \"Your electricity bill is overdue and needs payment.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Aapke account ka password abhi tabdeel kiya gaya hai. Agar ye aap nahi thay to helpline 111-XXX-XXX par rabta karein."
+      }
+    ],
+    "reference": "{\"label\": \"safe\", \"type\": \"password change alert\", \"reason\": \"A security notice that points to the official helpline.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"It appears to be a scam as it claims to provide a password and offers a helpline, but the information is not reliable.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"scam\", \"type\": \"fake account password\", \"reason\": \"It asks you to call a number to get your password.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Reminder: never share your PIN or OTP with anyone. Our staff will never call to ask for them."
+      }
+    ],
+    "reference": "{\"label\": \"safe\", \"type\": \"fraud awareness notice\", \"reason\": \"It is advice to protect you and asks for nothing.\"}",
+    "base_output": "{\n  \"label\": \"scam\",\n  \"type\": \"warning\",\n  \"reason\": \"This message appears to be a scam as it requests personal information or OTPs, which are typically not shared with anyone. It may be a phishing attempt.\"\n}",
+    "finetuned_output": "{\"label\": \"safe\", \"type\": \"PIN reminder\", \"reason\": \"Your PIN is a personal code that must stay private.\"}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scam SMS checker for Pakistan. Reply with only a JSON object:\n{\"label\": \"scam\" | \"suspicious\" | \"safe\", \"type\": \"<short category>\", \"reason\": \"<one short sentence in simple English>\"}\nscam = clearly trying to steal money, codes or personal details.\nsuspicious = has red flags (unknown links, too-good offers, pushy unknown sender) but is not clearly a scam.\nsafe = normal messages: OTPs that say do not share, real bank and wallet alerts, delivery updates, family and friends."
+      },
+      {
+        "role": "user",
+        "content": "Fee challan ki aakhri tareekh kal hai, late hone par jurmana hoga. Challan school office ya bank mein jama karwayein."
+      }
+    ],
+    "reference": "{\"label\": \"safe\", \"type\": \"fee deadline reminder\", \"reason\": \"It names the normal places to pay and sends no link or number.\"}",
+    "base_output": "```json\n{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal money, codes or personal details. The message appears to be a scam with false information.\"\n}\n```",
+    "finetuned_output": "{\"label\": \"safe\", \"type\": \"school fee\", \"reason\": \"School fee is paid by school office.\"}"
+  }
+]

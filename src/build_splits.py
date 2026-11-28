@@ -2,7 +2,7 @@
 
 Inputs
   data/raw/*.jsonl          synthetic messages from generate_data.py (and any you wrote by hand)
-  data/test_handwritten.jsonl   YOUR hand-written test set, one object per line:
+  data/test_handwritten.jsonl   AI-assisted synthetic test set, one object per line:
         {"text": ..., "label": ..., "type": ..., "reason": ..., "group": "scam_seen"}
 
 Outputs (upload these three to Colab)
@@ -12,11 +12,13 @@ Outputs (upload these three to Colab)
 """
 import os
 import random
+import re
 import sys
 from collections import Counter
 
 sys.path.insert(0, os.path.dirname(__file__))
 from common import ROOT, LABELS, read_jsonl, write_jsonl, to_chat, normalise, mask_numbers  # noqa: E402
+from check_leakage import canonical, UNSEEN  # noqa: E402
 
 random.seed(42)
 
@@ -46,11 +48,16 @@ def main():
         r["text"] = mask_numbers(r["text"].strip())
         clean.append(r)
 
+    # the held-out scam families must not appear in training under any label
+    held = [r for r in clean if any(re.search(p, r["text"], re.I) for p in UNSEEN.values())]
+    clean = [r for r in clean if r not in held]
+    print("dropped for mentioning a held-out family:", len(held))
+
     # 2. leakage check: drop any training message too close to a test message
-    test_grams = [grams(normalise(t["text"])) for t in test]
+    test_grams = [grams(canonical(t["text"])) for t in test]
     kept, dropped = [], 0
     for r in clean:
-        g = grams(normalise(r["text"]))
+        g = grams(canonical(r["text"]))
         if any(len(g & tg) / max(len(g | tg), 1) > 0.5 for tg in test_grams):
             dropped += 1
             continue

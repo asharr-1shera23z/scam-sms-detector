@@ -21,4 +21,5 @@ Trained: BISP/Ehsaas prize · wallet block · bank KYC/card block · fake job fe
 scam_seen 30 · scam_unseen 15 · suspicious 15 · safe_everyday 25 · safe_hard 15. Language ~40% Roman Urdu, 30% English, 30% mixed.
 
 ## Privacy
-Mask every Pakistani mobile as 03XX-XXXXXXX. Invent all names. Never commit a real number, even a scammer's.
+Mobile numbers become [PHONE], links [LINK], one-time codes [OTP] (`src/common.py:mask_numbers`). Invent all names. Never commit a real number, even a scammer's.
+Limitation: with links masked, the model judges the wording around a link, not its domain.

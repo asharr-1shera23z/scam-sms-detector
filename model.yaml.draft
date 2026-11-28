@@ -11,12 +11,12 @@ training_tool: unsloth
 training_platform: colab
 method: lora
 dataset:
-  description: <N> synthetic Roman Urdu/English SMS from <teacher model>, numbers masked; 100 hand-written held-out test SMS
+  description: <N> synthetic Roman Urdu/English SMS from <teacher model>, numbers masked; 100 AI-assisted held-out test SMS (human review pending)
   size: <N>
   link: https://huggingface.co/datasets/<user>/scam-sms-pk
 model_link: https://huggingface.co/<user>/scam-sms-detector-qwen3-0.6b-gguf
 quantization: Q4_K_M GGUF
-runtime: Ollama
+runtime: ollama
 hardware_tested: Intel Core i5-1135G7 (11th gen), 16 GB RAM, CPU only, offline
 demo_video: https://www.linkedin.com/posts/<your-post>
 repo_link: https://github.com/asharr-1shera23z/scam-sms-detector

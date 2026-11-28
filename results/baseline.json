@@ -1,0 +1,44 @@
+{
+  "overall": {
+    "n": 100,
+    "accuracy": 87.0,
+    "scam_caught": 84.4,
+    "false_alarms": 2.5,
+    "invalid_output": 0.0
+  },
+  "safe_everyday": {
+    "n": 25,
+    "accuracy": 100.0,
+    "scam_caught": 0.0,
+    "false_alarms": 0.0,
+    "invalid_output": 0.0
+  },
+  "safe_hard": {
+    "n": 15,
+    "accuracy": 93.3,
+    "scam_caught": 0.0,
+    "false_alarms": 6.7,
+    "invalid_output": 0.0
+  },
+  "scam_seen": {
+    "n": 30,
+    "accuracy": 86.7,
+    "scam_caught": 86.7,
+    "false_alarms": 0.0,
+    "invalid_output": 0.0
+  },
+  "scam_unseen": {
+    "n": 15,
+    "accuracy": 53.3,
+    "scam_caught": 80.0,
+    "false_alarms": 0.0,
+    "invalid_output": 0.0
+  },
+  "suspicious": {
+    "n": 15,
+    "accuracy": 93.3,
+    "scam_caught": 0.0,
+    "false_alarms": 0.0,
+    "invalid_output": 0.0
+  }
+}

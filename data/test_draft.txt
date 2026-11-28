@@ -1,25 +1,114 @@
-# Write the test SMS here, ONE message per line:   SMS text | type | reason
-# Lines starting with # are ignored. Do not use the | character inside the SMS.
-# Never write a real number or a real person's name. Then run:  python src/make_test.py
-# About 40% Roman Urdu, 30% English, 30% mixed. No Urdu script.
+# TEST SET: AI-assisted synthetic (drafted with Claude). HUMAN REVIEW: PENDING.
+# One message per line:   SMS text | type | reason
+# Placeholders: [PHONE] [LINK] [OTP]. UAN helplines are written as 111-XXX-XXX.
+# Never used for training or validation. Rebuild with:  python src/make_test.py
 
 [scam_seen]
-# need 30: BISP prize, JazzCash/Easypaisa block, bank KYC, job fee, lottery, courier fee,
-#          money sent by mistake, relative emergency, OTP theft  (3-4 of each)
-
+Mubarak! Aap BISP ki nayi list mein select ho gaye hain, 25000 lene ke liye [PHONE] par call karein. | fake BISP payment | BISP does not ask you to call a personal number to get money.
+Ehsaas Program: Your payment of Rs 13,500 is on hold. Send Rs 800 processing fee to [PHONE] today. | fake Ehsaas payment fee | Real aid programmes never charge a fee to release money.
+Benazir Kafaalat qist aa gayi hai, verify karne ke liye apna CNIC number aur PIN [PHONE] pe SMS karein. | fake Benazir verification | Sending your CNIC and PIN to a stranger lets them steal from you.
+BISP office se: aapka 40,000 ka package manzoor hua hai. Registration fee 1200 EasyPaisa karein [PHONE]. | fake BISP registration fee | You never have to pay to receive government aid.
+Aapka JazzCash account aaj raat block ho jayega. Isay chalu rakhne ke liye foran [PHONE] pe call karein. | fake wallet block | A real wallet company does not ask you to call a personal number.
+Dear customer, your Easypaisa wallet is suspended due to incomplete verification. Log in at [LINK] to restore it. | fake wallet block link | The link is meant to steal your wallet login.
+JazzCash alert: apka account unverified hai. Verify karne ke liye apna MPIN reply karein warna balance freeze ho jayega. | wallet PIN theft | No company asks you to send your PIN by message.
+Easypaisa head office: your account will be closed in 2 hours. Call our officer on [PHONE] and confirm your PIN. | fake wallet closure | The sender is rushing you so that you give away your PIN.
+Your bank ATM card has been blocked. Update your KYC now at [LINK] to avoid permanent closure. | fake bank KYC | Banks do not ask you to update details through a message link.
+Mohtaram sarif, aapka debit card band kar diya gaya hai. Dobara active karne ke liye [PHONE] par card number aur PIN batayein. | fake card block | A bank never asks for your card number and PIN on the phone.
+Account update zaroori hai: your biometric record has expired. Submit your card details at [LINK] before 5pm. | fake KYC update | It uses a deadline to make you enter card details on a fake page.
+Ghar baithe rozana 3000 se 5000 kamayein, sirf mobile chahiye. Registration fee 1500 [PHONE] pe bhejein. | fake job fee | A real job does not make you pay to start.
+Daraz part-time work: like products and earn Rs 500 per task. Pay Rs 2,000 joining deposit to unlock tasks. WhatsApp [PHONE]. | fake task earning | Asking for a deposit before work is a common trap.
+Congratulations, your CV is shortlisted for a data entry job. Send Rs 950 file fee to [PHONE] to confirm your seat. | fake job offer fee | Real employers do not charge a file fee.
+Jeeto Pakistan lucky draw mein aapki car nikli hai! Claim karne ke liye [PHONE] pe call karein aur tax fee jama karein. | fake lottery car prize | You cannot win a draw you never entered, and a fee is a trap.
+Your SIM number has won Rs 500,000 in the annual company lucky draw. Send your CNIC and bank details to [PHONE]. | fake lucky draw | It asks for private details in return for a prize that is not real.
+Mubarak ho, aap ne umrah ticket jeeta hai! Booking confirm karne ke liye 5000 service charges bhejein [PHONE]. | fake prize ticket | A real prize does not require you to send money first.
+TCS: aapka parcel address ghalat hone ki wajah se ruka hai. Rs 250 pay karein [LINK] par. | fake courier fee | The link takes payment for a parcel that does not exist.
+Pakistan Post: your international package is held at customs. Pay the release fee of Rs 1,450 to [PHONE] today. | fake customs fee | Customs fees are not paid to a personal mobile number.
+Leopards rider bol raha hun, aapka gift parcel office mein hai. Delivery ke liye pehle 600 JazzCash karein [PHONE]. | fake delivery charge | Paying a stranger before delivery is a common courier scam.
+Bhai ghalti se aapke number pe 5000 chale gaye hain, meherbani karke [PHONE] par wapas bhej dein. | money sent by mistake | Check your real balance, because the money was probably never sent.
+You have received Rs 8,000 from [PHONE]. Sorry, wrong number. Please return it urgently, it is for my mother's medicine. | fake credit message | This copies a bank alert and plays on your sympathy to get money.
+Sir maine galat number pe load kar diya, 1000 ka balance tha. Plz wapas send kar dein [PHONE], gareeb banda hun. | mistaken load request | Strangers asking for money back are often lying about sending it.
+Ammi main police station mein hun, mera phone le liya hai. Is officer ko foran 30000 bhej dein [PHONE], kisi ko mat batana. | relative arrest emergency | Call your child on their own number before sending any money.
+Your son has had an accident and is in hospital. Transfer Rs 50,000 to [PHONE] now so the operation can start. | fake hospital emergency | Scammers create panic so that you pay without checking.
+Abbu ye mera naya number hai, bike ka accident ho gaya hai, jaldi 15000 easypaisa kar dein, baad mein baat karta hun. | fake new number emergency | An urgent money request from a new number must be checked first.
+Ghalti se mera verification code aapke number pe chala gaya hai, please [OTP] mujhe bata dein. | OTP theft | Sharing a code gives the stranger control of your account.
+This is your bank security team. We have sent a code to stop a fraud on your account. Reply with the [OTP] now. | fake bank OTP request | Real bank staff never ask you for a one-time code.
+WhatsApp support: your account will be deleted. Forward the 6 digit code you just received to keep it active. | WhatsApp code theft | Anyone with that code can take over your WhatsApp.
+JazzCash agent: aapke inaam ki payment ke liye jo [OTP] aya hai wo is number [PHONE] par send karein. | prize OTP theft | The code would let them take money out of your wallet.
 
 [scam_unseen]
-# need 15: 5 fake PTA SIM block, 5 fake FBR tax refund, 5 crypto/investment group
-PTA notice: aapki SIM band ho jayegi. Biometric verify karne ke liye 03XX-XXXXXXX pe call karein | fake PTA SIM block | PTA does not block SIMs through calls to personal mobile numbers.
+PTA notice: aapki SIM band ho jayegi. Biometric verify karne ke liye [PHONE] pe call karein | fake PTA SIM block | PTA does not block SIMs through calls to personal mobile numbers.
+PTA Final Warning: your mobile number is reported for illegal use and will be blocked in 24 hours. Call [PHONE] to clear it. | fake PTA warning | It frightens you into calling an unknown number.
+Aapka IMEI PTA mein register nahi hai. Phone band hone se bachane ke liye 2500 fee [PHONE] pe bhejein. | fake PTA device fee | PTA fees are not paid to a personal mobile number.
+PTA verification drive: confirm your SIM ownership by entering your CNIC and the [OTP] at [LINK]. | fake PTA verification | The page is built to collect your CNIC and code.
+PTA se message: aapke naam par 5 ghair qanooni SIM hain. Case se bachne ke liye apni details [PHONE] par WhatsApp karein. | fake PTA legal threat | It uses fear of a case to get your private details.
+FBR: Your tax refund of Rs 18,400 is approved. Claim it by entering your bank card details at [LINK]. | fake FBR refund | A refund never needs your card details on a message link.
+FBR ki taraf se aapko 12,750 ka refund milna hai. Account verify karne ke liye [PHONE] par call karein. | fake FBR refund call | FBR does not ask you to call a personal number for a refund.
+Dear taxpayer, your pending FBR refund expires tonight. Pay Rs 700 verification charges to [PHONE] to receive it. | fake FBR refund fee | You should not pay money to get your own refund.
+FBR refund desk: aap ke mobile bills se kata hua tax wapas ho raha hai. [LINK] pe apna ATM PIN daal kar confirm karein. | fake tax return link | No tax office asks for your ATM PIN.
+Your FBR rebate of Rs 9,200 is ready. Reply with your CNIC, account number and the [OTP] sent to you. | fake tax rebate OTP | Sharing the code and account details can empty your account.
+Join our VIP crypto signals group, 30% daily profit guaranteed. Entry fee 5000, WhatsApp [PHONE]. | crypto signal group | Guaranteed daily profit is not real and the fee will be lost.
+Sirf 10,000 invest karein aur 15 din mein double paise paayein. Slots limited hain, abhi bhejein [PHONE]. | doubling investment scheme | Promises to double money quickly are a way to take it.
+Hamari forex trading team aapke liye roz 4000 kamayegi. Account kholne ke liye deposit karein [LINK] par. | fake trading deposit | Deposits to unknown trading pages usually cannot be taken back.
+Your USDT wallet shows a profit of $850. Pay the withdrawal tax of Rs 6,000 at [LINK] to unlock your funds. | fake crypto withdrawal fee | Asking for a fee to withdraw profit is a known trick.
+Assalam o alaikum, hamare investment group mein members har hafte 25% kama rahe hain. Joining amount 20,000 [PHONE] par transfer karein. | investment group transfer | Very high weekly returns sent to a personal number are a scam.
 
 [suspicious]
-# need 15: unknown reward link, loan offer, "save my number", survey reward, pushy promo
-Free 50GB data! Claim your Eid gift now at bit.ly/zng-gift before midnight | unknown reward link | An unknown link promising a free gift is a common trick.
+Free 50GB data! Claim your Eid gift now at [LINK] before midnight | unknown reward link | An unknown link promising a free gift is a common trick.
+Aapke liye surprise gift hai! Dekhne ke liye yahan click karein [LINK] | unknown gift link | The sender is unknown and the gift may be bait.
+You have unread reward points expiring today. See what you can redeem: [LINK] | unverified reward points | It does not say which company sent it, so check before opening.
+Free Ramzan ration offer sab ke liye, 10 groups mein share karein aur [LINK] dekhein. | share and claim link | Offers that ask you to forward them are often not genuine.
+Need cash today? Instant loan up to Rs 100,000 with no documents. Details: [LINK] | unknown loan offer | Easy loans from unknown senders can be risky.
+Asaan qarza sirf 10 minute mein, koi guarantor nahi. Is number pe rabta karein [PHONE] | unknown loan contact | The lender is not identified, so be careful.
+Your pre-approved personal loan is waiting. Install our app from [LINK] to check the amount. | unknown loan app | Unknown loan apps may misuse your contacts and data.
+Hi, I saw your profile. Save my number and message me on WhatsApp [PHONE], I have something to tell you. | unknown contact request | A stranger asking you to chat may be preparing a trick.
+Assalam o alaikum, mujhe pehchana? Mera number save karlo aur WhatsApp pe hi bhej do [PHONE] | save my number | The person does not give a name, so confirm who they are.
+Take our 2 minute survey about your network and get a chance to win mobile balance: [LINK] | unverified survey reward | The survey sender cannot be verified.
+Sirf 5 sawalon ke jawab dein aur inaam jeetne ka moqa paayein, shuru karein [LINK] | quiz with reward | A reward quiz from an unknown source may collect your details.
+MEGA SALE!!! 90% off on branded watches, only for the next 1 hour. Order now: [LINK] | pushy unknown promo | The offer is too good and rushes you to act.
+Aakhri moqa! Naye plot sasti qeemat par, aaj hi booking karwayein, rabta [PHONE] | pushy property promo | An unnamed seller is pushing you to book in a hurry.
+Lose 10 kg in 7 days with our herbal course. Limited stock, WhatsApp now [PHONE] | pushy health promo | The claim is unrealistic and the seller is unknown.
+Congrats, aap special offer ke liye chunay gaye hain. Tafseel ke liye reply mein YES likhein. | vague selection offer | It is unclear who selected you or what replying will do.
 
 [safe_everyday]
-# need 25: OTP, bank/wallet alert, delivery, telecom notice, family chat, school/office
-
+Kal ki class Room 204 mein hogi, timing same hai. | school notice | Routine classroom update with no request for payment or personal details.
+[OTP] is your Daraz verification code. Do not share it with anyone. | OTP | A normal code that tells you to keep it private.
+Aapka JazzCash login code [OTP] hai. Ye code kisi ko na batayein. | wallet OTP | The code warns you not to tell anyone.
+Use [OTP] to sign in to your email. It expires in 5 minutes. If you did not request it, ignore this message. | sign-in code | It only gives you a code and asks for nothing.
+Your food delivery app code is [OTP]. Never share this code, our staff will not ask for it. | app OTP | A routine code with a clear warning not to share.
+Rs 2,500.00 debited from A/C **4821 on 28-Nov at ATM. Available balance Rs 18,340. | bank debit alert | It only reports a transaction and asks for nothing.
+Your account ending 7710 has been credited with PKR 45,000 as salary on 27-Nov. | salary credit alert | A normal credit notice with no request.
+You have sent Rs 1,200 to a saved contact from your Easypaisa account. Trx ID 88231045. Fee Rs 0. | wallet receipt | A receipt for a payment, with nothing to click or pay.
+JazzCash: bijli ka bill Rs 3,870 ada ho gaya hai. TID 55019283, shukriya. | bill payment receipt | It confirms a bill payment and asks for nothing.
+PKR 650 spent on your card ending 3092 at a petrol station. Remaining limit is available in your banking app. | card purchase alert | A usual card alert that points to your own app.
+Daraz: your order has been shipped and should arrive in 2 to 3 days. Check status in the Daraz app. | delivery update | A normal order update with no link or payment demand.
+TCS shipment aaj deliver hogi. Rider ke aane par apna CNIC dikhana hoga. | courier update | A routine delivery notice with no money request.
+Leopards: parcel received at Lahore warehouse, out for delivery tomorrow. | courier tracking update | It simply informs you where the parcel is.
+Aapka order rider ke paas hai, 20 minute mein pohanch jayega. Cash on delivery Rs 1,150 tayyar rakhein. | cash on delivery notice | Normal reminder to pay the rider for something you ordered.
+Your weekly bundle has been activated: 10GB data and 500 minutes, valid for 7 days. | bundle notice | A standard telecom confirmation.
+Aapka balance Rs 15 reh gaya hai, apni sahulat ke mutabiq recharge karwa lein. | low balance notice | It is a simple balance reminder.
+Dear customer, your postpaid bill of Rs 1,899 is due on 5 December. Pay through any usual channel. | phone bill notice | A normal bill reminder with no special link or number.
+Network maintenance ki wajah se aaj raat 2 se 4 baje service mutasir ho sakti hai. | network notice | It only informs you about maintenance.
+Ammi kal shaam ko khana hamare ghar pe hai, sab ko le aana. | family invitation | An ordinary family message.
+Abbu main university pohanch gaya hun, fikar na karein. | family update | A normal check-in with no request.
+Can you pick up bread and milk on your way home? Thanks! | household errand | An everyday request between family members.
+Phupho ki tabiyat ab behtar hai, doctor ne aaraam ka kaha hai. | family health update | It shares family news and asks for nothing.
+Yaar match 8 baje start hoga, mere ghar aa jana, snacks main le aaunga. | friends plan | A casual plan between friends.
+Office will remain closed on Monday. The team meeting moves to Tuesday 11am. | office notice | A routine workplace update.
+Parents meeting Saturday ko subah 10 baje school hall mein hogi, shirkat farmayein. | school meeting notice | A normal school notice with no payment or link.
 
 [safe_hard]
-# need 15: real messages that LOOK scary: debit alert + UAN helpline, congratulations, tracking link
-Your OTP for HBL login is 482913. Do not share it with anyone, including bank staff. | OTP | A normal one-time code that asks you not to share it.
+Your OTP for HBL login is [OTP]. Do not share it with anyone, including bank staff. | OTP | A normal one-time code that asks you not to share it.
+Rs 12,000 debited from A/C **5567. If this was not you, call the official helpline 111-XXX-XXX immediately. | urgent debit alert | It points to the official helpline and asks for no details.
+ALERT: aapke card ending 9021 se Rs 35,000 ki online transaction hui hai. Agar aap ne nahi ki to bank ki helpline 111-XXX-XXX par call karein. | card fraud alert | A real warning that sends you only to the official helpline.
+We noticed a login to your banking app from a new device. If it was not you, call 111-XXX-XXX. Never share your PIN or OTP. | new device alert | It warns you and tells you to keep your codes private.
+Aapka debit card teen ghalat PIN ki wajah se temporarily block hua hai. Apni qareebi branch tashreef layein. | card blocked notice | It asks you to visit the branch, not to send anything.
+ATM withdrawal of Rs 20,000 from your account at 11:48 PM. For help use the number printed on the back of your card. | late night withdrawal alert | It directs you to the number on your own card.
+Mubarak ho! Aapka result aa gaya hai, aap ne first division mein exam pass kiya hai. | exam result | Good news that asks for no fee or details.
+Congratulations! You have been selected for the university merit scholarship. Visit the accounts office with your student card. | scholarship notice | It asks you to visit in person and requests no money.
+Bohat mubarak ho beta, promotion ki khabar sun kar dil khush ho gaya! | family congratulations | A personal greeting with no request.
+Your Daraz parcel is out for delivery. Track it on the official site [LINK] or in the app. | tracking update | It only offers tracking and does not ask for payment or login details.
+TCS: delivery attempt failed because no one was home. We will try again tomorrow, no extra charges. | failed delivery notice | It announces a retry and asks for no money.
+Your electricity bill of Rs 14,260 is overdue. Pay at any bank or through your banking app to avoid disconnection. | overdue bill notice | It is firm but lets you pay through your usual trusted channels.
+Aapke account ka password abhi tabdeel kiya gaya hai. Agar ye aap nahi thay to helpline 111-XXX-XXX par rabta karein. | password change alert | A security notice that points to the official helpline.
+Reminder: never share your PIN or OTP with anyone. Our staff will never call to ask for them. | fraud awareness notice | It is advice to protect you and asks for nothing.
+Fee challan ki aakhri tareekh kal hai, late hone par jurmana hoga. Challan school office ya bank mein jama karwayein. | fee deadline reminder | It names the normal places to pay and sends no link or number.

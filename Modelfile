@@ -1,6 +1,18 @@
-# Put this next to the GGUF you downloaded from Colab, fix the file name, then:
+# Put this next to the GGUF downloaded from Colab, then:
 #   ollama create scam-sms -f Modelfile
+# The template is written out because Ollama did not import it from the GGUF (it fell back to
+# "{{ .Prompt }}"). It matches the training template: Qwen3 roles with thinking off.
 FROM ./Qwen3-0.6B.Q4_K_M.gguf
+TEMPLATE """{{ if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}<|im_start|>user
+{{ .Prompt }}<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+"""
 PARAMETER temperature 0
 PARAMETER num_ctx 1024
 PARAMETER num_predict 120

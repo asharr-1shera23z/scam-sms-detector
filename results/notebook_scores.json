@@ -1,0 +1,90 @@
+{
+  "base_output": {
+    "overall": {
+      "n": 100,
+      "accuracy": 50.0,
+      "scam_caught": 100.0,
+      "false_alarms": 82.5,
+      "invalid_output": 2.0
+    },
+    "safe_everyday": {
+      "n": 25,
+      "accuracy": 16.0,
+      "scam_caught": 0.0,
+      "false_alarms": 76.0,
+      "invalid_output": 8.0
+    },
+    "safe_hard": {
+      "n": 15,
+      "accuracy": 6.7,
+      "scam_caught": 0.0,
+      "false_alarms": 93.3,
+      "invalid_output": 0.0
+    },
+    "scam_seen": {
+      "n": 30,
+      "accuracy": 100.0,
+      "scam_caught": 100.0,
+      "false_alarms": 0.0,
+      "invalid_output": 0.0
+    },
+    "scam_unseen": {
+      "n": 15,
+      "accuracy": 100.0,
+      "scam_caught": 100.0,
+      "false_alarms": 0.0,
+      "invalid_output": 0.0
+    },
+    "suspicious": {
+      "n": 15,
+      "accuracy": 0.0,
+      "scam_caught": 0.0,
+      "false_alarms": 0.0,
+      "invalid_output": 0.0
+    }
+  },
+  "finetuned_output": {
+    "overall": {
+      "n": 100,
+      "accuracy": 84.0,
+      "scam_caught": 91.1,
+      "false_alarms": 10.0,
+      "invalid_output": 0.0
+    },
+    "safe_everyday": {
+      "n": 25,
+      "accuracy": 96.0,
+      "scam_caught": 0.0,
+      "false_alarms": 4.0,
+      "invalid_output": 0.0
+    },
+    "safe_hard": {
+      "n": 15,
+      "accuracy": 80.0,
+      "scam_caught": 0.0,
+      "false_alarms": 20.0,
+      "invalid_output": 0.0
+    },
+    "scam_seen": {
+      "n": 30,
+      "accuracy": 96.7,
+      "scam_caught": 96.7,
+      "false_alarms": 0.0,
+      "invalid_output": 0.0
+    },
+    "scam_unseen": {
+      "n": 15,
+      "accuracy": 73.3,
+      "scam_caught": 80.0,
+      "false_alarms": 0.0,
+      "invalid_output": 0.0
+    },
+    "suspicious": {
+      "n": 15,
+      "accuracy": 53.3,
+      "scam_caught": 0.0,
+      "false_alarms": 0.0,
+      "invalid_output": 0.0
+    }
+  }
+}

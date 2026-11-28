@@ -33,7 +33,8 @@ def main():
             errors.append(f"line {no}: duplicate message")
         seen.add(normalise(text))
         rows.append({"text": mask_numbers(text), "label": GROUPS[group][0], "type": kind,
-                     "reason": reason, "group": group})
+                     "reason": reason, "group": group,
+                     "source": "AI-assisted synthetic (Claude)", "human_review": "pending"})
 
     count = Counter(r["group"] for r in rows)
     for g, (_, need) in GROUPS.items():

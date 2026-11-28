@@ -4,6 +4,7 @@ Run:  python src/chat_fallback.py
 For each category the script copies a prompt to your clipboard. Paste it into a NEW chat,
 wait for the answer, copy the answer (the copy button), come back and press Enter.
 Saved categories are skipped when you run it again.
+Name labels to do only those:  python src/chat_fallback.py suspicious safe
 """
 import json
 import os
@@ -60,6 +61,9 @@ def clean(items, label, model, seen):
 
 
 def main():
+    only = set(sys.argv[1:])
+    if only - {"scam", "suspicious", "safe"}:
+        sys.exit("Use only these labels: scam suspicious safe")
     model = input("Exact model name shown in Qwen Chat (e.g. Qwen3-Max): ").strip()
     if not model:
         sys.exit("Model name is required (it goes in the README).")
@@ -68,6 +72,8 @@ def main():
     seen = {normalise(r["text"]) for p in out_dir.glob("*.jsonl") for r in read_jsonl(p)}
 
     for i, (label, desc, batches) in enumerate(CATEGORIES, 1):
+        if only and label not in only:
+            continue
         path = out_dir / f"{label}__{slug(desc)}.jsonl"
         if path.exists() and read_jsonl(path):
             continue

@@ -5,3 +5,6 @@ run-evidence*/
 *.zip
 .env
 __pycache__/
+
+# raw teacher output still holds unmasked made-up numbers; masked copies are in data/chat
+data/raw/*.jsonl

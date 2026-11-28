@@ -7,14 +7,29 @@ ROOT = Path(__file__).resolve().parent.parent
 LABELS = ("scam", "suspicious", "safe")
 SYSTEM = (ROOT / "prompts" / "system.txt").read_text(encoding="utf-8").strip()
 
-# Pakistani mobile numbers: 03001234567, 0300-1234567, +92 300 1234567, 0092-300-1234567
-MOBILE = re.compile(r"(?:\+92|0092|\b0)[\s-]?3\d{2}[\s-]?\d{7}\b")
+# Pakistani mobile numbers: 03001234567, 0300-1234567, +92 300 1234567, 0092-300-1234567, 03XX-XXXXXXX
+MOBILE = re.compile(r"(?:(?:\+92|0092|\b0)[\s-]?3\d{2}[\s-]?\d{7}|\b03XX-?X{7})\b", re.I)
+# web links, with or without http:// ("me" counts only with a path, as in wa.me/...)
+LINK = re.compile(
+    r"(?:https?://|www\.)[^\s|]*[^\s|.,;:!?)\]]"
+    r"|\b(?:[a-z0-9-]+\.)+(?:com|pk|ly|net|org|info|xyz|co|app|online|site|link|top|club|shop|live|biz|io|gl|cc|tk)"
+    r"\b(?:/[^\s|]*[^\s|.,;:!?)\]])?"
+    r"|\b[a-z0-9-]+\.me/[^\s|]*[^\s|.,;:!?)\]]", re.I)
+# one-time codes and PINs: 4-8 digits tied to a code word. Amounts and short codes like 8171 stay.
+CODE_AFTER = re.compile(r"\b((?:OTP|code|PIN|passcode)\b(?:(?!\b(?:Rs|PKR|fee)\b)[^\d.\n]){0,20}?)"
+                        r"(?!8171\b)\d{4,8}\b", re.I)
+CODE_BEFORE = re.compile(r"(?<!Rs )(?<!PKR )\b(?!8171\b)\d{4,8}\b"
+                         r"(?=\s+(?:is|hai)\s+(?:your|aapka|apka|the)\b[\w ]{0,20}?\b(?:OTP|code|PIN)\b)", re.I)
 
 
 def mask_numbers(text: str) -> str:
-    """Replace every Pakistani mobile number with a fixed placeholder.
-    Short codes (8171) and UAN helplines (111-xxx-xxx) are left untouched."""
-    return MOBILE.sub("03XX-XXXXXXX", text)
+    """The one masking step used for training, testing and the app:
+    mobile numbers -> [PHONE], links -> [LINK], one-time codes -> [OTP].
+    Short codes (8171), UAN helplines (111-xxx-xxx) and amounts are left untouched."""
+    text = LINK.sub("[LINK]", text)
+    text = MOBILE.sub("[PHONE]", text)
+    text = CODE_AFTER.sub(r"\1[OTP]", text)
+    return CODE_BEFORE.sub("[OTP]", text)
 
 
 def read_jsonl(path):
@@ -31,7 +46,7 @@ def write_jsonl(path, rows):
 
 def target(row) -> str:
     """The exact assistant answer the model learns to produce."""
-    return json.dumps({"label": row["label"], "type": row["type"], "reason": row["reason"]},
+    return json.dumps({"label": row["label"], "type": row["type"], "reason": mask_numbers(row["reason"])},
                       ensure_ascii=False)
 
 

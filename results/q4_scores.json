@@ -1,0 +1,46 @@
+{
+  "overall": {
+    "n": 100,
+    "accuracy": 70.0,
+    "scam_caught": 77.8,
+    "false_alarms": 12.5,
+    "invalid_output": 0.0
+  },
+  "median_seconds_per_sms": 2.71,
+  "median_tokens_per_second": 63.2,
+  "safe_everyday": {
+    "n": 25,
+    "accuracy": 92.0,
+    "scam_caught": 0.0,
+    "false_alarms": 8.0,
+    "invalid_output": 0.0
+  },
+  "safe_hard": {
+    "n": 15,
+    "accuracy": 80.0,
+    "scam_caught": 0.0,
+    "false_alarms": 20.0,
+    "invalid_output": 0.0
+  },
+  "scam_seen": {
+    "n": 30,
+    "accuracy": 76.7,
+    "scam_caught": 76.7,
+    "false_alarms": 0.0,
+    "invalid_output": 0.0
+  },
+  "scam_unseen": {
+    "n": 15,
+    "accuracy": 80.0,
+    "scam_caught": 80.0,
+    "false_alarms": 0.0,
+    "invalid_output": 0.0
+  },
+  "suspicious": {
+    "n": 15,
+    "accuracy": 0.0,
+    "scam_caught": 0.0,
+    "false_alarms": 0.0,
+    "invalid_output": 0.0
+  }
+}
