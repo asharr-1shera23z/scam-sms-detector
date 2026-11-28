@@ -1,0 +1,7 @@
+*.gguf
+*.safetensors
+adapter/
+run-evidence*/
+*.zip
+.env
+__pycache__/

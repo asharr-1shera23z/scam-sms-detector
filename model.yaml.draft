@@ -1,0 +1,26 @@
+# showcase/qwen-local-hackathon-2026/scam-sms-detector/model.yaml  (fill the <...> parts)
+project_name: Scam SMS Detector for Pakistan
+slug: scam-sms-detector
+event: qwen-local-hackathon-2026
+members:
+- name: Habib Ur Rehman
+  github: habreh007
+one_liner: Offline Qwen3-0.6B that flags Pakistani scam SMS as scam, suspicious or safe with a reason
+base_model: Qwen/Qwen3-0.6B
+training_tool: unsloth
+training_platform: colab
+method: lora
+dataset:
+  description: <N> synthetic Roman Urdu/English SMS from <teacher model>, numbers masked; 100 hand-written held-out test SMS
+  size: <N>
+  link: https://huggingface.co/datasets/<user>/scam-sms-pk
+model_link: https://huggingface.co/<user>/scam-sms-detector-qwen3-0.6b-gguf
+quantization: Q4_K_M GGUF
+runtime: Ollama
+hardware_tested: Intel Core i5-<model> 8th gen, <RAM> GB RAM, CPU only, offline
+demo_video: https://www.linkedin.com/posts/<your-post>
+repo_link: https://github.com/<user>/scam-sms-detector
+before_after:
+  prompt: <one held-out SMS from eval.jsonl>
+  base_output: <exact base output from comparison.json>
+  finetuned_output: <exact fine-tuned output from comparison.json>

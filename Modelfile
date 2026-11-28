@@ -1,0 +1,8 @@
+# Put this next to the GGUF you downloaded from Colab, fix the file name, then:
+#   ollama create scam-sms -f Modelfile
+FROM ./Qwen3-0.6B.Q4_K_M.gguf
+PARAMETER temperature 0
+PARAMETER num_ctx 1024
+PARAMETER num_predict 120
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "<|im_start|>"

@@ -1,0 +1,4 @@
+openai
+requests
+scikit-learn
+gradio

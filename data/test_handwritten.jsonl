@@ -1,0 +1,3 @@
+{"text": "PTA notice: aapki SIM band ho jayegi. Biometric verify karne ke liye 03XX-XXXXXXX pe call karein", "label": "scam", "type": "fake PTA SIM block", "reason": "PTA does not block SIMs through calls to personal mobile numbers.", "group": "scam_unseen"}
+{"text": "Your OTP for HBL login is 482913. Do not share it with anyone, including bank staff.", "label": "safe", "type": "OTP", "reason": "A normal one-time code that asks you not to share it.", "group": "safe_hard"}
+{"text": "Free 50GB data! Claim your Eid gift now at bit.ly/zng-gift before midnight", "label": "suspicious", "type": "unknown reward link", "reason": "An unknown link promising a free gift is a common trick.", "group": "suspicious"}
